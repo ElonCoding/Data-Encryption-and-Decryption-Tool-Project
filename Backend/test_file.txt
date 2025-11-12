@@ -1,0 +1,25 @@
+This is a test file for the Data Encryption and Decryption Tool.
+
+It contains sample text that will be encrypted and decrypted using both AES and RSA algorithms.
+
+The purpose of this file is to demonstrate:
+1. File encryption capabilities
+2. Different encryption algorithms
+3. Performance comparison
+4. Security analysis
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+Technical specifications:
+- AES-256 encryption in CBC mode
+- RSA-2048 with OAEP padding
+- Base64 encoding for text representation
+- Secure random key generation
+
+Security features:
+- Strong encryption algorithms
+- Secure key management
+- Password-based key derivation
+- Random IV generation for AES
+
+This file can be used to test the encryption and decryption functionality of the tool.

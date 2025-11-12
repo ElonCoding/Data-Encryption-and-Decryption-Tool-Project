@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Encryption & Decryption Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-lock"></i>
+                <span>CryptoTool</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#aes" class="nav-link" data-section="aes">
+                    <i class="fas fa-key"></i> AES
+                </a>
+                <a href="#rsa" class="nav-link" data-section="rsa">
+                    <i class="fas fa-shield-alt"></i> RSA
+                </a>
+                <a href="#files" class="nav-link" data-section="files">
+                    <i class="fas fa-file"></i> Files
+                </a>
+                <a href="#compare" class="nav-link" data-section="compare">
+                    <i class="fas fa-chart-bar"></i> Compare
+                </a>
+                <a href="#learn" class="nav-link" data-section="learn">
+                    <i class="fas fa-graduation-cap"></i> Learn
+                </a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Data Encryption & Decryption Tool</h1>
+                    <p class="hero-subtitle">Secure your data with industry-standard AES and RSA encryption algorithms</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('aes')">
+                            <i class="fas fa-key"></i> Try AES Encryption
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('rsa')">
+                            <i class="fas fa-shield-alt"></i> Try RSA Encryption
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="encryption-animation">
+                        <div class="lock-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="encryption-waves"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast AES Encryption</h3>
+                    <p>Lightning-fast symmetric encryption with 256-bit keys for bulk data protection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure RSA Encryption</h3>
+                    <p>Asymmetric encryption for secure key exchange and digital signatures</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>File Encryption</h3>
+                    <p>Encrypt and decrypt files of any type with real-time progress tracking</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Performance Analysis</h3>
+                    <p>Compare encryption speeds and analyze security trade-offs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AES Section -->
+        <section id="aes" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-key"></i> AES Encryption</h2>
+                <p>Advanced Encryption Standard - Fast symmetric encryption</p>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-panel">
+                    <div class="panel-header">
+                        <h3>Key Management</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="generateAESKey()">
+                                <i class="fas fa-random"></i> Generate Random Key
+                            </button>
+                            <button class="btn btn-secondary" onclick="generateKeyFromPassword()">
+                                <i class="fas fa-key"></i> Generate from Password
+                            </button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="saveAESKey()">
+                                <i class="fas fa-save"></i> Save Key
+                            </button>
+                            <button class="btn btn-outline" onclick="loadAESKey()">
+                                <i class="fas fa-upload"></i> Load Key
+                            </button>
+                        </div>
+                        <div class="key-display" id="aesKeyDisplay">
+                            <span class="key-label">Current Key:</span>
+                            <span class="key-value" id="aesKeyValue">No key generated</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crypto-workspace">
+                    <div class="input-panel">
+                        <div class="panel-header">
+                            <h3>Plain Text</h3>
+                            <button class="btn btn-sm btn-outline" onclick="clearAESText()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                        <textarea id="aesPlainText" placeholder="Enter text to encrypt..."></textarea>
+                    </div>
+
+                    <div class="crypto-controls">
+                        <button class="btn btn-success btn-large" onclick="encryptAES()">
+                            <i class="fas fa-lock"></i> Encrypt
+                        </button>
+                        <button class="btn btn-warning btn-large" onclick="decryptAES()">
+                            <i class="fas fa-unlock"></i> Decrypt
+                        </button>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="panel-header">
+                            <h3>Encrypted Text</h3>
+                            <button class="btn btn-sm btn-outline" onclick="copyAESText()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <textarea id="aesCipherText" placeholder="Encrypted text will appear here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSA Section -->
+        <section id="rsa" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-shield-alt"></i> RSA Encryption</h2>
+                <p>Rivest-Shamir-Adleman - Asymmetric encryption for secure communication</p>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-panel">
+                    <div class="panel-header">
+                        <h3>Key Pair Management</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="key-size-selector">
+                            <label>Key Size:</label>
+                            <select id="rsaKeySize" class="form-control">
+                                <option value="2048">2048 bits</option>
+                                <option value="3072">3072 bits</option>
+                                <option value="4096">4096 bits</option>
+                            </select>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="generateRSAKeyPair()">
+                                <i class="fas fa-key"></i> Generate Key Pair
+                            </button>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-outline" onclick="saveRSAKeys()">
+                                <i class="fas fa-save"></i> Save Keys
+                            </button>
+                            <button class="btn btn-outline" onclick="loadRSAKeys()">
+                                <i class="fas fa-upload"></i> Load Keys
+                            </button>
+                        </div>
+                        <div class="key-status" id="rsaKeyStatus">
+                            <i class="fas fa-info-circle"></i> No key pair generated
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crypto-workspace">
+                    <div class="input-panel">
+                        <div class="panel-header">
+                            <h3>Plain Text</h3>
+                            <button class="btn btn-sm btn-outline" onclick="clearRSAText()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                        <textarea id="rsaPlainText" placeholder="Enter text to encrypt..."></textarea>
+                    </div>
+
+                    <div class="crypto-controls">
+                        <button class="btn btn-success btn-large" onclick="encryptRSA()">
+                            <i class="fas fa-lock"></i> Encrypt
+                        </button>
+                        <button class="btn btn-warning btn-large" onclick="decryptRSA()">
+                            <i class="fas fa-unlock"></i> Decrypt
+                        </button>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="panel-header">
+                            <h3>Encrypted Text</h3>
+                            <button class="btn btn-sm btn-outline" onclick="copyRSAText()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <textarea id="rsaCipherText" placeholder="Encrypted text will appear here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files Section -->
+        <section id="files" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-file"></i> File Encryption</h2>
+                <p>Encrypt and decrypt files of any type with real-time progress tracking</p>
+            </div>
+
+            <div class="file-tool-container">
+                <div class="file-upload-area" id="fileUploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drop files here or click to browse</h3>
+                    <p>Supports all file types</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+
+                <div class="file-list" id="fileList"></div>
+
+                <div class="encryption-controls" style="display: none;" id="fileEncryptionControls">
+                    <div class="algorithm-selector">
+                        <label>Encryption Algorithm:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="fileAlgorithm" value="AES" checked>
+                                <span class="radio-custom"></span>
+                                AES (Fast)
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="fileAlgorithm" value="RSA">
+                                <span class="radio-custom"></span>
+                                RSA (Secure)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="file-action-buttons">
+                        <button class="btn btn-success" onclick="encryptFiles()">
+                            <i class="fas fa-lock"></i> Encrypt Files
+                        </button>
+                        <button class="btn btn-warning" onclick="decryptFiles()">
+                            <i class="fas fa-unlock"></i> Decrypt Files
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-container" style="display: none;" id="progressContainer">
+                    <div class="progress-info">
+                        <span id="progressText">Encrypting file...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compare Section -->
+        <section id="compare" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> Performance Comparison</h2>
+                <p>Compare encryption speeds and analyze security trade-offs</p>
+            </div>
+
+            <div class="comparison-container">
+                <div class="test-config">
+                    <h3>Test Configuration</h3>
+                    <div class="config-group">
+                        <label>Test Data Size:</label>
+                        <select id="testSize" class="form-control">
+                            <option value="1024">1 KB</option>
+                            <option value="10240">10 KB</option>
+                            <option value="102400">100 KB</option>
+                            <option value="1048576">1 MB</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="runComparison()">
+                        <i class="fas fa-play"></i> Run Comparison
+                    </button>
+                </div>
+
+                <div class="results-container">
+                    <div class="results-header">
+                        <h3>Comparison Results</h3>
+                        <button class="btn btn-outline" onclick="clearResults()">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                    <div class="results-content" id="comparisonResults">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Click "Run Comparison" to start benchmarking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn Section -->
+        <section id="learn" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> Learn Cryptography</h2>
+                <p>Understanding encryption algorithms and security concepts</p>
+            </div>
+
+            <div class="learning-container">
+                <div class="algorithm-cards">
+                    <div class="algo-card">
+                        <div class="algo-header">
+                            <h3><i class="fas fa-key"></i> AES Encryption</h3>
+                            <span class="algo-type">Symmetric</span>
+                        </div>
+                        <div class="algo-content">
+                            <p><strong>How it works:</strong> AES uses the same key for both encryption and decryption. It's incredibly fast and secure for bulk data encryption.</p>
+                            <div class="algo-specs">
+                                <div class="spec">
+                                    <span class="spec-label">Key Size:</span>
+                                    <span class="spec-value">256 bits</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Mode:</span>
+                                    <span class="spec-value">CBC</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Speed:</span>
+                                    <span class="spec-value">Very Fast</span>
+                                </div>
+                            </div>
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h4>Pros:</h4>
+                                    <ul>
+                                        <li>Extremely fast encryption/decryption</li>
+                                        <li>Secure for large amounts of data</li>
+                                        <li>Widely adopted and tested</li>
+                                        <li>Hardware acceleration available</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h4>Cons:</h4>
+                                    <ul>
+                                        <li>Key distribution challenge</li>
+                                        <li>Same key for encrypt/decrypt</li>
+                                        <li>No built-in authentication</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algo-card">
+                        <div class="algo-header">
+                            <h3><i class="fas fa-shield-alt"></i> RSA Encryption</h3>
+                            <span class="algo-type">Asymmetric</span>
+                        </div>
+                        <div class="algo-content">
+                            <p><strong>How it works:</strong> RSA uses different keys for encryption and decryption. It's perfect for secure key exchange and digital signatures.</p>
+                            <div class="algo-specs">
+                                <div class="spec">
+                                    <span class="spec-label">Key Size:</span>
+                                    <span class="spec-value">2048-4096 bits</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Padding:</span>
+                                    <span class="spec-value">OAEP</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-value">Moderate</span>
+                                </div>
+                            </div>
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h4>Pros:</h4>
+                                    <ul>
+                                        <li>Solves key distribution problem</li>
+                                        <li>Enables digital signatures</li>
+                                        <li>Mathematically proven security</li>
+                                        <li>Perfect for key exchange</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h4>Cons:</h4>
+                                    <ul>
+                                        <li>Much slower than AES</li>
+                                        <li>Limited data size per operation</li>
+                                        <li>Larger key sizes needed</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Security Best Practices</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <i class="fas fa-key"></i>
+                            <h4>Key Management</h4>
+                            <p>Always use secure random key generation and store keys safely. Never hardcode encryption keys in your applications.</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Algorithm Selection</h4>
+                            <p>Use AES for bulk data encryption and RSA for key exchange and digital signatures. Consider hybrid systems for optimal security and performance.</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>Regular Updates</h4>
+                            <p>Keep cryptographic libraries updated and monitor for security advisories. Cryptography evolves constantly.</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-user-secret"></i>
+                            <h4>Defense in Depth</h4>
+                            <p>Encryption is just one layer. Implement proper access controls, secure key storage, and regular security audits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CryptoTool</h4>
+                <p>Secure your data with industry-standard encryption algorithms</p>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li>AES Encryption</li>
+                    <li>RSA Encryption</li>
+                    <li>File Encryption</li>
+                    <li>Performance Analysis</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Security</h4>
+                <ul>
+                    <li>Industry Standard Algorithms</li>
+                    <li>Secure Key Generation</li>
+                    <li>Client-Side Processing</li>
+                    <li>Open Source</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CryptoTool. Educational project for learning cryptography.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
